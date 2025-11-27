@@ -1,0 +1,43 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: feedback-backend
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: feedback-backend
+  template:
+    metadata:
+      labels:
+        app: feedback-backend
+    spec:
+      containers:
+      - name: backend
+        image: project-backend:latest
+        env:
+        - name: DB_USER
+          value: "root"
+        - name: DB_PASS
+          value: "Yamini@7489"
+        - name: SPRING_DATASOURCE_URL
+          value: "jdbc:mysql://mysql-service:3306/feedbackdb?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC"
+        - name: app.cors.allowed-origin
+          value: "http://localhost:3000,http://frontend-service:5173"
+        - name: app.cors.allowed-origin-patterns
+          value: "http://localhost:*,http://frontend-service:*"
+        ports:
+        - containerPort: 8080
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: backend-service
+spec:
+  selector:
+    app: feedback-backend
+  ports:
+  - port: 8080
+    targetPort: 8080
+  type: ClusterIP
