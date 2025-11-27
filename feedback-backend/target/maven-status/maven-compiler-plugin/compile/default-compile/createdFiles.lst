@@ -1,0 +1,17 @@
+com\example\feedback\controller\AuthController.class
+com\example\feedback\security\JwtService.class
+com\example\feedback\model\User.class
+com\example\feedback\controller\FeedbackController.class
+com\example\feedback\controller\ProductController.class
+com\example\feedback\model\Product.class
+com\example\feedback\repository\FeedbackRepository.class
+com\example\feedback\model\Feedback.class
+com\example\feedback\config\SecurityConfig.class
+com\example\feedback\config\CorsConfig.class
+com\example\feedback\controller\LoginRequest.class
+com\example\feedback\service\FeedbackService.class
+com\example\feedback\controller\RegisterRequest.class
+com\example\feedback\FeedbackBackendApplication.class
+com\example\feedback\repository\ProductRepository.class
+com\example\feedback\config\DataSeeder.class
+com\example\feedback\repository\UserRepository.class
